@@ -12,13 +12,13 @@
       "rangeStrategy": "bump"
     },
     {
-      "description": "Require passing CI and 24-hour release age for minor auto-merge",
+      "description": "Require passing CI and 48-hour release age for minor auto-merge",
       "matchUpdateTypes": [
         "minor"
       ],
       "automerge": true,
       "automergeType": "pr",
-      "minimumReleaseAge": "24 hours",
+      "minimumReleaseAge": "48 hours",
       "minimumReleaseAgeBehaviour": "timestamp-required",
       "platformAutomerge": false,
       "ignoreTests": false
@@ -67,9 +67,24 @@
         "major"
       ],
       "automerge": false
+    },
+    {
+      "description": "Require passing checks and an aged upstream release before squash-merging",
+      "matchPackageNames": [
+        "*"
+      ],
+      "automergeType": "pr",
+      "automergeStrategy": "squash",
+      "platformAutomerge": false,
+      "ignoreTests": false,
+      "internalChecksAsSuccess": false,
+      "internalChecksFilter": "strict",
+      "prCreation": "immediate",
+      "minimumReleaseAge": "48 hours",
+      "minimumReleaseAgeBehaviour": "timestamp-required"
     }
   ],
-  "minimumReleaseAge": "24 hours",
+  "minimumReleaseAge": "48 hours",
   "minimumReleaseAgeBehaviour": "timestamp-required",
   "internalChecksFilter": "strict",
   "platformAutomerge": false,
